@@ -5,7 +5,7 @@ Alternatively, if you are using an older Oculus device it may be possible to use
 > A detailed guide will be added in the future showing how this is done.
 
 <details open>
-    <summary><b>Loading The VRSS Simulator In Oculus Quest 2</b></summary>
+    <summary><h2>Loading The VRSS Simulator In Oculus Quest 2</h2></summary>
     <p>
     To load up the simulator within the Quest 2 during testing, you have to first make sure your Quest device is in developer mode and set up appropriately as hinted at above.
     Doing this will allow your `.apk` file to be launched from the App Library from the Quest Home Screen.
@@ -17,7 +17,7 @@ Alternatively, if you are using an older Oculus device it may be possible to use
 </details>
 
 <details open>
-    <summary><b>Loading The VRSS Simulator On Desktop</b></summary>
+    <summary><h2>Loading The VRSS Simulator On Desktop</h2></summary>
     <p>
     Assuming you have built the simulator as a desktop app from the Unity Engine, once your Quest 2 is connected with the Oculus App open <b>and Unknown Sources are enabled</b> via <code>Settings > General > Unkown Sources</code> the executable file from the <code>Build(s)</code> folder can be run simply as that.
     Startup of the simulator should instantly recognise active VR input from your headset.
