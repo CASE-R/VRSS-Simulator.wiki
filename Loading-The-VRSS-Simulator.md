@@ -12,7 +12,7 @@ Alternatively, if you are using an older Oculus device it may be possible to use
     <blockquote> Be sure to look at "Unkown Sources" to launch the simulator as shown below. </blockquote>
     <p>
     <p href="url" align="center">
-        <img src="./Images/AppLibraryViewExample.jpeg" alt="Screenshot showing example of loading the simulator from 'Unknown Sources' in the App Library" width="512" >
+        <img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/AppLibraryViewExample.jpeg" alt="Screenshot showing example of loading the simulator from 'Unknown Sources' in the App Library" width="512" >
     </p>
 </details>
 
