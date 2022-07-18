@@ -4,7 +4,7 @@ In this Wiki you will find information on how to load and use the VRSS Simulator
 It should be under continuous changes whilst it is under development, where edits do their best to convey information as clearly/concisely as possible. It is also useful to cite any sources through links to external sites or sections within the Wiki to make it easy to refer to at any point
 
 If you find any part of the Wiki confusing, be sure to flag it as an issue so efforts can be made to edit it by either the team or yourself.
-Use the Table of Contents on the sidebar to access sections directly at any point.
+Use the Table of Contents on the sidebar to access sections directly at any point as the GitHub Pages dropdown does not allow to correct the order.
 
 # Table Of Contents
 * [Home](https://github.com/CASE-R/VRSS-Simulator/wiki#welcome-to-the-virtual-reality-solar-system-simulator-wiki)
