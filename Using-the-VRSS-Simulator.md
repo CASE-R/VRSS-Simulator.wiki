@@ -13,7 +13,7 @@ Some UI panels will be unpinnable from world space, just like much of the standa
 User Movement is mostly controlled using both thumbsticks and index triggers to control motion and orientation.
 User Interaction is mostly controlled by pressing buttons during a ray interaction. This applies to both UI interaction and scene interaction where a user may grab a Celestial object.
 
-<table align="center">
+<div class="tg-wrap" align="center"><table>
     <tr>
         <td>Controller</td>
         <td>Input</td>
@@ -89,4 +89,4 @@ User Interaction is mostly controlled by pressing buttons during a ray interacti
         <td></td>
         <td></td>
     </tr>
-</table>
+</table></div>
