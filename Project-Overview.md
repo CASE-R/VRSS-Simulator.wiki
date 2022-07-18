@@ -6,9 +6,20 @@ In the event this simulator is further developed, this repo can be shared/forked
 # Contributions
 It has been agreed that whilst the simulator is for private use by KCL, any contributors throughout its development would continue to have access to and be credited in the project repository so they may showcase it in their portfolios. The Project Supervisor is [Professor Eugene Lim](https://www.kcl.ac.uk/people/eugene-lim), who initiated the project as an extension of a 3rd Year Physics Project. Contributors are listed below:
 
-| [@CASE-R](https://github.com/CASE-R) | [@Bruhmao](https://github.com/Bruhmao) |  [TBC]()  |  [TBC]()  |
-|--------------------------------------|----------------------------------------|---|---|
-|                                      |                                        |   |   |
+<table align="center">
+    <tr>
+        <td><a href="https://github.com/CASE-R">@CASE-R</a></td>
+        <td><a href="https://github.com/Bruhmao">@Bruhmao</a></td>
+        <td><a href="">TBC</a></td>
+        <td><a href="">TBC</a></td>
+    </tr>
+    <tr>
+        <td></td>
+        <td></td>
+        <td></td>
+        <td></td>
+    </tr>
+</table>
 
 # Project Overview
 This VRSS Simulator is to act as an educational tool to teach Newtonian Physics in an interactive manner using the Unity Engine and it's VR-support capabilities. This involves real-time Newtonian gravity via custom scripts, and the ability to grab, throw and edit celestial bodies within a Zero-G Sandbox environment.
