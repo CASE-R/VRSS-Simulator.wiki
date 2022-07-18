@@ -45,6 +45,30 @@ From the table above it can be inferred that 2500x=1AU, 1m=1M and 1t=1D, which w
 > The need to define a new unit system could potentially be avoided with the use of double-precision data types and more complex methods, but this was beyond the scope of the project. This may have a domino effect, requiring a new physics system as the `Rigidbody` component may become obsolete.
 
 # Gravity
+Once a choice of units is made and scaling of values can be done, the next step is to also redefine the units of any physical constants that will be used in our calculations. An example of this is the gravitational constant G which can be done using Kepler's Third Law for a known case. With this change, the gravitational force between two GameObjects can correctly be calculated for the simulation space and applied to them through a custom script component. This is what `Gravity.cs` does every `FixedUpdate()` [(see here)](https://github.com/CASE-R/VRSS-Simulator/blob/be78ca7119a76e5a46221678d3dc9e5dccc1bdd6/VR%20Solar%20Sys%20Simulator/Assets/Scripts/Simulation/Gravity.cs):
+```c#
+public void GravityCalc()
+    {
+        for (int i = 0; i <= celestialList.Length - 1; i++) // Links index i to a celestial object in the array
+        {
+            for (int j = i + 1; j <= celestialList.Length - 1; j++) // Pairs index i with the index j that corresponds to the next celestial object
+            {
+                float mass_i = celestialList[i].GetComponent<Rigidbody>().mass; // Assigns mass values that are entered via the editor
+                float mass_j = celestialList[j].GetComponent<Rigidbody>().mass;
+
+                Vector3 direction = (celestialList[j].transform.position - celestialList[i].transform.position).normalized; // Finds a unit vector to describe the direction from one object to the other
+
+                Vector3 gravForce = ((simSettings.gravitationalConstant * mass_i * mass_j) / (Mathf.Pow(Vector3.Distance(celestialList[j].transform.position, celestialList[i].transform.position), 2))) * direction; // Calculates the gravitational force vector
+
+                celestialList[i].GetComponent<Rigidbody>().AddForce(gravForce); // Applies the force vectors to each celestial object, simulating gravitation towards each other at that moment
+                celestialList[j].GetComponent<Rigidbody>().AddForce(-gravForce);
+            }
+
+        }
+    }
+```
+The code snippet shows an optimised method of calculating the required parameters between two Celestial objects from a GameObject array called `celestialList`, which essentially iterates once through all possible pairs and apply Newton's Third Law at the end to half the number of calculations made per call/update. This does have a slight advantage over the gravity script used in [Coderious's tutorial](https://www.youtube.com/watch?v=kUXskc76ud8), allowing better performance with a higher n-body simulation (n<40) but is nothing like what is achievable with the use of compute shaders in N-Body simulations i.e. [this blog](https://tzaeru.com/compute-shader-basics-with-unity/).
+> This could perhaps be a future task to replace the gravity system with this, freeing up a large percent of resources. This was not implemented at first as it seemed like it was beyond what was necessary.
 
 ## Initialising Orbits
 
