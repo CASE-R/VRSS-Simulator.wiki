@@ -10,7 +10,7 @@
   * [Using The Simulator](https://github.com/CASE-R/VRSS-Simulator/wiki/Using-the-VRSS-Simulator)
     * [UI Interaction](https://github.com/CASE-R/VRSS-Simulator/wiki/Using-the-VRSS-Simulator#ui-interaction)
     * [User Input](https://github.com/CASE-R/VRSS-Simulator/wiki/Using-the-VRSS-Simulator#user-movement-and-interaction)
-  * [Understanding The Simulator]()
+  * [Understanding The Simulator](https://github.com/CASE-R/VRSS-Simulator/wiki/Understanding-The-Simulator)
     * [Non-Technical Overview]()
     * [Units & Scaling]()
     * [Gravity]()
