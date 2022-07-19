@@ -6,6 +6,7 @@ The foundations of the simulator can be broken down into 4 main blocks:
 4. **User Experience** > This details what was done to give the user control of the simulation whilst in a VR environment e.g. constructing UI and tools.
 
 Once these are in place, they can be added to to evolve the simulator into a multi-featured tool to demonstrate gravity between masses.
+> [CASE-R's](https://github.com/CASE-R) BSc report for the original project is also linked later for additional information if needed. It can also be [found here](https://qaiser-khan.notion.site/qaiser-khan/Home-611037534bcd40069d14fcf72ea6057c?v=7b9ff0510b974be59373a3bda82215ea&p=756ccf120db34ddc9abc63066cbdf8b7).
 
 # Units & Scaling
 Just like normal unit systems, building this simulator required definition of a new unit system that was comparable to Astronomical Units (AU) and the SI Unit system. One reason for this is due to the [6-9 digit precision of float variable](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/floating-point-numeric-types), which are used throughout most script components like in the `Rigidbody` component used in Celestial PreFabs. Another is that the AU system reduces the very large values in the SI system by too much, and so we have to reduce this scaling factor so that the Unity Engine can use reasonable float values when calculating something with length or mass for example. Thus, the most reasonable unit definitions would best be based off a variation of the AU system where mass is measured in Earth Masses (M), length is measured in Astronomical Units (AU), and time is measured in Mean Solar Days (D) which approximates to 24 hours. 
@@ -90,6 +91,17 @@ This is put into practice using [InitialiseVelocity()](https://github.com/CASE-R
 <li>Finally, invoke a new method to reparent all celestials to be direct children of the <code>System</code> GameObject used to contain all Solar System objects a couple of seconds after the above steps are complete. The reason for this is explained later in the <a href="https://github.com/CASE-R/VRSS-Simulator/wiki/Understanding-The-Simulator#implementing-virtual-reality-vr">VR section</a>
 </ol>
 </details>
+
+It is important to note that to get correctly modelled elliptical orbits, the shape, orientation and position must also be defined for each Celestial so that we get a non-flat Solar System with eccentric orbits like Mercury's. For detailed information on this, see the [Fundamentals of Astrophysics](https://cmp.felk.cvut.cz/~kukelova/pajdla/Bate,%20Mueller,%20and%20White%20-%20Fundamentals%20of%20Astrodynamics.pdf) textbook which was used to understand how these work but to summarise we take an starting reference orbit (i.e. Earth's orbit) and rotate and resize it in 3D space to mirror what we would see for other planets using quaternion rotations. 
+> See `CelestialProperties.cs` to see where and how these are done.
+
+ This avoids the need for complex setup by using a combination of "Heliocentric-Ecliptic" and "Perifocal" coordinate systems which lets us treat the Sun as the origin of our system and the Earth's orbit as the ecliptic plane. This is different to positioning the `System` GameObject at the origin of worldspace, which itself is not used in physics calculations and only to hold scripting components for the simulation in general.
+> Full detail can by found in [CASE-R's](https://github.com/CASE-R) BSc report by clicking the below diagram.
+<div align="center">
+      <a href="https://qaiser-khan.notion.site/qaiser-khan/Home-611037534bcd40069d14fcf72ea6057c?v=7b9ff0510b974be59373a3bda82215ea&p=756ccf120db34ddc9abc63066cbdf8b7">
+         <img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/OrbitOrientation.JPG" alt="Diagram showing an orbit with respect to the ecliptic plane and how it is rotated using orbital elements" width="768">
+      </a>
+</div>
 
 # Celestial Objects
 
