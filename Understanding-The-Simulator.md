@@ -71,6 +71,63 @@ The code snippet shows an optimised method of calculating the required parameter
 > This could perhaps be a future task to replace the gravity system with this, freeing up a large percent of resources. This was not implemented at first as it seemed like it was beyond what was necessary.
 
 ## Initialising Orbits
+In order to induce correct orbits with physics, we will need to apply velocity to each Celestial body based on their starting positions relative to their host/the nearest body. The most convenient way would be to create a similar loop in `Gravity.cs` and apply the [Vis Viva Equation](https://en.wikipedia.org/wiki/Vis-viva_equation) for elliptical orbits to every celestial. Not only could this require many calculations on startup, but it could also cause an imbalance between the resultant (gravitational) force and resultant velocity vector acting on one body at any moment in time. The latter actually posed a problem to the simulation, causing inaccuracies in the elliptical orbits of a many-body simulation.
+
+To work around this issue, a tier system was introduced to the GameObject Hierarchy where Celestial objects would be parented to others based on what we already knew about the system. For example, the general tier system would go `Star > Planet > Moon` which would mean the Sun would parent *all* planets and where applicable some planets i.e. Earth would parent a moon.
+
+![Image of Celestial Hierarchy in the Unity Editor showing the tiered system](https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/Celestial%20Hierarchy.png)
+
+```c#
+private void InitialVelocity()
+    {
+        foreach (GameObject parentObj in celestialList) // Begin with the Sun, which we know is a 'parent'/'host'
+        {
+            int noOfChildren = parentObj.transform.childCount;
+
+            GameObject parentParent = parentObj.transform.parent.gameObject; // Attempt to find parent of parent object (allowing for 3-tier system)
+            bool celTagParent = parentParent.CompareTag("Celestial"); // Check to see if this ancestor is a Celestial object to apply physics to
+
+            for (int i = 0; i < noOfChildren; i++)
+            {
+                GameObject child = parentObj.transform.GetChild(i).gameObject; // Chooses child GameObject of index i
+                bool celTag = child.CompareTag("Celestial"); // Check to see if the child is a Celestial object to apply physics to
+
+                if (celTag)
+                {
+                    Debug.Log("Child of " + parentObj + " is " + child);
+
+                    // Below is the velocity script
+                    float mass1 = parentObj.GetComponent<Rigidbody>().mass; // Mass of the host body
+                    float mass2 = child.GetComponent<Rigidbody>().mass; // Mass of the satellite
+
+                    float semiMajor = child.GetComponent<CelestialProperties>().semiMajor; // Transforms semiMajor input value from CelestialProperties.cs to the correct Global value
+
+                    float distance = Vector3.Distance(parentObj.transform.position, child.transform.position); //Radial Distance between 2-body. Doesn't need rescaling due to function of Vector3.Distance
+
+                    // Using original visViva
+                    Vector3 parentObjVelocity = parentObj.GetComponent<Rigidbody>().velocity;
+
+                    Vector3 velocityDirection = child.GetComponent<CelestialProperties>().initDirection; // Defines temporary vector direction for velocity at periapsis from CelestialProperties.cs
+
+                    child.GetComponent<Rigidbody>().velocity += parentObjVelocity + velocityDirection * Mathf.Sqrt((simSettings.gravitationalConstant * (mass1 + mass2)) * ((2 / distance) - (1 / semiMajor))); // Gives celestial calculated velocity plus current velocity of host celestial so satellite moves correctly relative to host
+
+                    Debug.Log("Distance is " + distance + " || " + "SemiMajor is " + semiMajor + " || " + "Velocity of " + child + " is " + child.GetComponent<Rigidbody>().velocity.magnitude + " || " + "Mass of Parent = " + mass1 + " Mass of Child = " + mass2);
+                }
+            }
+
+        }
+
+        for (int i = 0; i < celestialList.Length; i++)
+        {
+            celestialList[i].transform.parent = celestialParents[i].transform;
+        }
+
+        foreach (GameObject celestial in celestialList)
+        {
+            celestial.transform.SetParent(systemObj.transform, true);
+        }
+    }
+```
 
 # Celestial Objects
 
