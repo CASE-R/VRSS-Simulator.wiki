@@ -254,6 +254,15 @@ Using the Collision Matrix, we can determine how layers collide with each other 
 </details>
 
 # Floating Origin
+One of the major changes in this 2nd iteration of the VRSS Simulator is the addition of the "Floating Origin" technique which is a workaround Unity's limit on world size. Using this allows you to increase the world size by a considerable factor, giving a much better sense of scale when traversing the simulator during runtime. Although testing the limit of this, the unit system was redefined to scale distances by a 25x hence the inconsistency between the old unity units and the unity units in [Units & Scaling](https://github.com/CASE-R/VRSS-Simulator/wiki/Understanding-The-Simulator#units--scaling).
+
+The "Floating Origin" technique confines the movement of the player to a local region centered around the origin of your scene, and transforms the entire world by an offset and reset the player to the origin to give the illusion that they are traversing the world around them. This maintains a consistent level of resolution of transform data between objects as this is the effect of single-point float variables in most engines. This is best shown in [Bound Fox Studios' Tutorial](https://youtu.be/FugxNnNW8Zo) and/or the accompanying [blog tutorial by Manuel Reuber](https://manuel-rauber.com/2022/04/06/floating-origin-in-unity/). These tutorials and some tips from the creators actually helped guide the implementation of a Floating Origin here.
+
+<div align="center">
+<img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/FloatingOriginSceneView.png" alt="Image showing FloatingOrigin setup in Scene view with points of interest marked in pen" width=1024 />
+</div>
+
+Due to time constraints, a full walkthrough of what was done will not be written here especially as the above tutorials mostly apply. The main difference is how the `TrailRendererOriginShiftController.cs` script is setup and used in this simulator. Given that each Celestial object consists of different components that are shifted upon the `OriginShiftEvent` i.e. Rigidbody, Transform and Trail Renderers it became a problem trying to shift the trail renderer positions every time for each trail object. To work around this, the script was rewritten to iterate through a list of trail renderers and shift these positions after collating them via the `celestialList` upon startup.
 
 # User Experience
 
