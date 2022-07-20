@@ -117,11 +117,62 @@ Each Celestial object in the simulator is based off 1 of 2 PreFab models, these 
 ## GameObject Structure
 Within each PreFab, there is a structured list of GameObjects with unique purposes given by the scripting components they hold. These are summarised in the table below, where it is expected that you look at the linked documentation to better understand its function. Only when it is unclear, will further details be given.
 
-<details><summary>Celestial PF</summary></details>
+<details><summary>Celestial PF Overview</summary>
+Items marked with an asterisk <code>*</code> are specific to the <code>CelestialRings PF</code> image.
+<div class="tg-wrap" align="center"><table>
+<thead>
+  <tr>
+    <th>GameObject</th>
+    <th>Components</th>
+    <th>Component Documentation</th>
+    <th>Overview</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>CelestialPF</td>
+    <td><code>Transform</code>, <code>Rigidbody</code>, <code>Celestial Properties</code>, <code>Rigidbody Shift Controller</code>, <code>XR Grab Interactable</code>, <code>Starlight</code>, <code>Sphere Collider</code></td>
+    <td><a href="https://docs.unity3d.com/ScriptReference/Transform.html">Transform</a>, <a href="https://docs.unity3d.com/ScriptReference/Rigidbody.html">Rigidbody</a>, <a href="https://github.com/CASE-R/VRSS-Simulator/blob/main/VR%20Solar%20Sys%20Simulator/Assets/Scripts/Entity/CelestialProperties.cs">CelestialProperties.cs</a>, <a href="https://github.com/CASE-R/VRSS-Simulator/blob/main/VR%20Solar%20Sys%20Simulator/Assets/Scripts/FloatingOrigin/RigidbodyShiftController.cs">RigidbodyShiftController.cs</a>, <a href="https://docs.unity3d.com/Packages/com.unity.xr.interaction.toolkit@2.0/manual/xr-grab-interactable.html">XRGrabInteractable.cs</a>, <a href="https://github.com/CASE-R/VRSS-Simulator/blob/main/VR%20Solar%20Sys%20Simulator/Assets/Scripts/Simulation/Starlight.cs">Starlight.cs</a>, <a href="https://docs.unity3d.com/ScriptReference/SphereCollider.html">Sphere Collider</a>,</td>
+    <td>This is the main object for a Celestial, all physics and simulator mechanics are applied to this as it parents all other listed GameObjects. It is here where properties, VR player interactions and light positioning are managed. This is also given the <code>Celestial</code> tag and this is placed on the <code>Grab</code> layer (see below).</td>
+  </tr>
+  <tr>
+    <td>Sphere</td>
+    <td><code>Transform</code>, <code>Sphere (Mesh Filter)</code>, <code>Mesh Renderer</code>, <code>Sphere Collider</code>, <code>Planet Ring Mesh Generator*</code>, <code>Material</code></td>
+    <td><a href="https://docs.unity3d.com/Manual/PrimitiveObjects.html">Primitive Sphere</a>, <a href="https://github.com/CASE-R/VRSS-Simulator/blob/main/VR%20Solar%20Sys%20Simulator/Assets/Scripts/Entity/PlanetRingMeshGenerator.cs">Planet Ring Mesh Generator*</a></td>
+    <td>This manages the main rendering of a Celestial object, and in some cases its planetary rings. This is placed on the <code>Collisionless</code> layer to avoid any collisions/interactions with anything in the active scene.</td>
+  </tr>
+  <tr>
+    <td>Sphere Ring*</td>
+    <td><code>Transform</code>, <code>(Mesh Filter)</code>, <code>Mesh Renderer</code>, <code>Material</code></td>
+    <td><a href="https://github.com/CASE-R/VRSS-Simulator/blob/main/VR%20Solar%20Sys%20Simulator/Assets/Scripts/Entity/PlanetRingMeshGenerator.cs">Planet Ring Mesh Generator*</a></td>
+    <td>The above applies here also, except this is purely generated as a result of the above and custom materials are applied for unique rings.</td>
+  </tr>
+  <tr>
+    <td>Spot Light</td>
+    <td><code>Transform</code>, <code>Light</code></td>
+    <td><a href="https://docs.unity3d.com/ScriptReference/Light.html">Light</a></td>
+    <td>This works as part of the lighting system workaround implemented due to the drawbacks of using a single point light source for the Sun. This is positioned by <code>Starlight.cs</code> to recreate the incoming light rays from the direction of the Sun. The layer this is on should not matter.</td>
+  </tr>
+  <tr>
+    <td>Trail</td>
+    <td><code>Transform</code>, <code>Trail Renderer</code></td>
+    <td><a href="https://docs.unity3d.com/Manual/class-TrailRenderer.html">Trail Renderer</a></td>
+    <td>This allows a visual indicator of where a Celestial has most recently travelled, and is linked to the <a href="https://github.com/CASE-R/VRSS-Simulator/wiki/Understanding-The-Simulator#floating-origin">Floating Origin</a> implementation. The layer this is on should not matter.</td>
+  </tr>
+  <tr>
+    <td>LatchDetector</td>
+    <td><code>Transform</code>, <code>Sphere Collider</code></td>
+    <td></td>
+    <td>This is used for the aim-assist feature when trying to interact with Celestials using ray interactors. It is placed on its own <code>LatchDetection</code> layer for this purpose.</td>
+  </tr>
+</tbody>
+</table></div>
 
-<details><summary>Celestial Rings PF</summary></details>
+</details>
 
 ## Colliders & Layers
+
+# Floating Origin
 
 # User Experience
 
