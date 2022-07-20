@@ -263,6 +263,9 @@ The "Floating Origin" technique confines the movement of the player to a local r
 </div>
 
 Due to time constraints, a full walkthrough of what was done will not be written here especially as the above tutorials mostly apply. The main difference is how the `TrailRendererOriginShiftController.cs` script is setup and used in this simulator. Given that each Celestial object consists of different components that are shifted upon the `OriginShiftEvent` i.e. Rigidbody, Transform and Trail Renderers it became a problem trying to shift the trail renderer positions every time for each trail object. To work around this, the script was rewritten to iterate through a list of trail renderers and shift these positions after collating them via the `celestialList` upon startup.
+<div align="center">
+<img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/TrailRendererShiftScriptExample.png" alt="Image showing TrailRendererOriginShift script in effect, read to shift a list of Trail Renderers" width=512/>
+</div>
 
 # User Experience
 
