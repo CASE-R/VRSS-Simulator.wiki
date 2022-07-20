@@ -103,7 +103,7 @@ It is important to note that to get correctly modelled elliptical orbits, the sh
 > Full detail can by found in [CASE-R's](https://github.com/CASE-R) BSc report by clicking the below diagram.
 <div align="center">
       <a href="https://qaiser-khan.notion.site/qaiser-khan/Home-611037534bcd40069d14fcf72ea6057c?v=7b9ff0510b974be59373a3bda82215ea&p=756ccf120db34ddc9abc63066cbdf8b7">
-         <img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/OrbitOrientation.JPG" alt="Diagram showing an orbit with respect to the ecliptic plane and how it is rotated using orbital elements" width="768">
+         <img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/OrbitOrientation.JPG" alt="Diagram showing an orbit with respect to the ecliptic plane and how it is rotated using orbital elements" width="768"/>
       </a>
 </div>
 
@@ -171,6 +171,87 @@ Items marked with an asterisk <code>*</code> are specific to the <code>Celestial
 </details>
 
 ## Colliders & Layers
+The use of several colliders and layers allows you to have flexibility in triggering custom events and interactions for your own scripts. An example of this is using a collider to detect when a player enters a region so that you can make something appear like text. This is because colliders in Unity can be used for both physics collisions as well as non-physical detection. Examples of the different uses for colliders in the simulator are:
+1. **VR Interactions;** Allowing users to grab objects with VR input and have other actions
+2. **Proximity Detection;** Detecting what the closest Celestial is to a point
+3. **Aim Assist;** Detecting when users are trying to target a Celestial with a ray renderer without intention to affect it in anyway
+4. **Floating Origin;** Triggering an Event to shift the entire world and reset the user back to support large world sizes
+
+<div align="center">
+<img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/LayerCollisionMatrix.png" alt="Image showing Layer Collision Matrix in Physics settings" width=320/>
+<img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/Tags%2BLayers.png" alt="Image showing Tags & Layers in Inspector View" width=384/>
+</div>
+
+Using the Collision Matrix, we can determine how layers collide with each other without directly impacting each other and even themselves. In practice this means we can have Celestial objects collide like marbles but UI objects that require colliders will not collide with anything but the rays used to grab and move UI panels around. It is also important to understand that whilst these can mostly be managed from within the Editor itself to create trigger custom events, it is sometimes necessary to understand [layer masks](https://docs.unity3d.com/Manual/Layers.html) which are particularly useful in proximity detection and using `Physics.OverlapSphere()` to check for colliders in a defined spherical region.
+
+<details><summary>Layer Mask Table</summary>
+<div class="tg-wrap" align="center"><table>
+<thead>
+  <tr>
+    <th>Layer Name</th>
+    <th>Layer #</th>
+    <th>Layer Mask</th>
+    <th>Purpose</th>
+  </tr>
+</thead>
+<tbody>
+  <tr>
+    <td>Default</td>
+    <td>0</td>
+    <td>1 &lt;&lt; 0</td>
+    <td>Default layer for collisions to take place.</td>
+  </tr>
+  <tr>
+    <td>TransparentFX</td>
+    <td>1</td>
+    <td>1 &lt;&lt; 1</td>
+    <td>"Lens flares will show through the collider of an object on this layer etc." <a href="https://answers.unity.com/questions/44112/default-tags-and-layers-in-unity.html">See here</a></td>
+  </tr>
+  <tr>
+    <td>Ignore Raycast</td>
+    <td>2</td>
+    <td>1 &lt;&lt; 2</td>
+    <td>"An object on this layer will be ignored by raycasts (including OnMouseOver, etc.)." <a href="https://answers.unity.com/questions/44112/default-tags-and-layers-in-unity.html">See here</a></td>
+  </tr>
+  <tr>
+    <td>Grab</td>
+    <td>3</td>
+    <td>1 &lt;&lt; 3</td>
+    <td>Objects on this layer can be grabbed by the user when they aim with either controller and the ray, then pressing <code>Axis1D.PrimaryHandTrigger</code>.</td>
+  </tr>
+  <tr>
+    <td>Water</td>
+    <td>4</td>
+    <td>1 &lt;&lt; 4</td>
+    <td>N/A</td>
+  </tr>
+  <tr>
+    <td>UI</td>
+    <td>5</td>
+    <td>1 &lt;&lt; 5</td>
+    <td>Objects on this layer are considered as UI, and thus will not collide with anything but raycasters. This will allow the user to control the simulation via UI in a VR environment.</td>
+  </tr>
+  <tr>
+    <td>GrabUI</td>
+    <td>6</td>
+    <td>1 &lt;&lt; 6</td>
+    <td>This is for specific UI GameObjects that can be grabbed by the player like with the <code>Grab</code> layer except it is independent of other GameObjects like Celestials.</td>
+  </tr>
+  <tr>
+    <td>Collisionless</td>
+    <td>7</td>
+    <td>1 &lt;&lt; 7</td>
+    <td>Objects on this layer will not collide with anything, including rays. This is useful for render objects like the sphere and rings of any Celestial.</td>
+  </tr>
+  <tr>
+    <td>LatchDetection</td>
+    <td>8</td>
+    <td>1 &lt;&lt; 8</td>
+    <td>Objects on this layer are used to help focus the targeting of Celestial objects by redirecting the ray renderers. These interact with both physics raycasting and VR raycasting.</td>
+  </tr>
+</tbody>
+</table></div>
+</details>
 
 # Floating Origin
 
