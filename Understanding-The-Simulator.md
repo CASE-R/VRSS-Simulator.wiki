@@ -76,8 +76,12 @@ In order to induce correct orbits with physics, we will need to apply velocity t
 
 To work around this issue, a tier system was introduced to the GameObject Hierarchy where Celestial objects would be parented to others based on what we already knew about the system. For example, the general tier system would go `Star > Planet > Moon` which would mean the Sun would parent *all* planets and where applicable some planets i.e. Earth would parent a moon.
 
-<p href="url" align="center">
-        <img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/Celestial%20Hierarchy.png" alt="Image of Celestial Hierarchy in the Unity Editor showing the tiered system" width="128" ></p>
+<div align="center">
+        <img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/CelestialHierarchyBefore.png" alt="Image of Celestial Hierarchy in the Unity Editor showing the tiered system before orphaning" width="128" >
+        <img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/CelestialHierarchyAFTER.png" alt="Image of Celestial Hierarchy in the Unity Editor showing the tiered system after orphaning" width="128" >
+
+</div>
+
 
 This is put into practice using [InitialiseVelocity()](https://github.com/CASE-R/VRSS-Simulator/blob/main/VR%20Solar%20Sys%20Simulator/Assets/Scripts/Simulation/InitialiseVelocity.cs#L5), which contains a series of checks within a for loop for a "Celestial" child object. Hence this executes throughout the `celestialList` and only executes completely for `Star > Planet` and `Planet > Moon` pairs. During this all orbital parameters are taken from an [external script](https://github.com/CASE-R/VRSS-Simulator/blob/main/VR%20Solar%20Sys%20Simulator/Assets/Scripts/Entity/CelestialProperties.cs) `CelestialProperties.cs` attached to the Celestial PreFab where these values are entered in the inspector beforehand.
 
@@ -104,8 +108,18 @@ It is important to note that to get correctly modelled elliptical orbits, the sh
 </div>
 
 # Celestial Objects
+Each Celestial object in the simulator is based off 1 of 2 PreFab models, these models mostly differ by the inclusion of a script that generates a ring mesh to model planetary rings from [Board To Bits'](https://www.youtube.com/watch?v=Rze4GEFrYYs) tutorials. These are dragged into the scene hierarchy and edited from the inspector within the scene meaning each Celestial becomes unique across each scene
+<div align="center">
+<img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/CelestialPF.png" alt="Image of CelestialPF GameObject Structure" />
+<img src="https://github.com/CASE-R/VRSS-Simulator/blob/main/Images/CelestialRingsPF.png" alt="Image of CelestialPF GameObject Structure including the Ring Mesh" />
+</div>
 
 ## GameObject Structure
+Within each PreFab, there is a structured list of GameObjects with unique purposes given by the scripting components they hold. These are summarised in the table below, where it is expected that you look at the linked documentation to better understand its function. Only when it is unclear, will further details be given.
+
+<details><summary>Celestial PF</summary></details>
+
+<details><summary>Celestial Rings PF</summary></details>
 
 ## Colliders & Layers
 
